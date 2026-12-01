@@ -96,9 +96,9 @@ export const projects: Project[] = [
     title: 'Lunar Emergency Kit',
     label: 'In Progress',
     pitch:
-      'A software-defined lunar emergency kit. An onboard digital twin tracks habitat modules, consumables, and cached kits, models how air, oxygen, water, and thermal failures can cascade, and drafts crew procedures when the link to Earth is delayed or gone.',
+      'A software-defined lunar emergency kit. An onboard digital twin tracks habitat modules, consumables, and cached kits, models how air, oxygen, water, and thermal failures can cascade, and generates candidate crew procedures when the link to Earth is delayed or gone.',
     proves:
-      'Earth-independent response under communications blackout and power loss, motivated by NASA OIG’s March 2026 finding that NASA cannot currently rescue a stranded crew from the lunar surface.',
+      'Earth-independent response under communications blackout and power loss, motivated by NASA OIG’s March 2026 finding, from its HLS contracts audit, that NASA cannot currently rescue a stranded crew from the lunar surface.',
     tech: ['Python', 'FastAPI', 'TypeScript', 'Three.js', 'OpenAPI'],
     note: 'Version 1 runs locally.',
     links: [{ href: 'https://github.com/galacticlight/lunar-emergency-kit', text: 'Source on GitHub' }],
