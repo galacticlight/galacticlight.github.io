@@ -125,7 +125,7 @@ footer p { margin: 0; }
 
 
 
-/* Lunar Emergency Kit (07): architecture draws, holds, then a 45s event, once on view. */
+/* Lunar Emergency Kit (07): architecture draws, holds, then the event; the sequence completes at 10s. */
 .lk-cascade, .lk-haven { display: none; }
 .lk-haven-end { display: none; }
 .lk-seal { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -144,31 +144,31 @@ footer p { margin: 0; }
   }
   .js .project.in .m-07 .lk-fade {
     opacity: 0;
-    animation: appear 2.2s ease var(--d, 0s) forwards;
+    animation: appear 0.55s ease var(--d, 0s) forwards;
   }
-  /* Hold the finished drawing, then the event. */
+  /* Hold the finished drawing, then the event. Dot arrives at 10s. */
   .js .project.in .m-07 .lk-tcs {
-    animation: lk-tcs-warn 8s ease 24s 1 forwards;
+    animation: lk-tcs-warn 1.2s ease 5s 1 forwards;
   }
   .js .project.in .m-07 .lk-cascade {
     display: inline;
     offset-path: path('M352 282 H142');
     offset-rotate: 0deg;
     opacity: 0;
-    animation: lk-cascade 8s ease-in-out 24s 1 forwards;
+    animation: lk-cascade 1.2s ease-in-out 5s 1 forwards;
   }
   .js .project.in .m-07 .lk-seal {
-    animation: draw 2.4s cubic-bezier(0.45, 0, 0.25, 1) 32.4s forwards;
+    animation: draw 0.7s cubic-bezier(0.45, 0, 0.25, 1) 6.4s forwards;
   }
   .js .project.in .m-07 .lk-hab {
-    animation: lk-dim 3.2s ease 35.2s 1 forwards;
+    animation: lk-dim 0.7s ease 7.15s 1 forwards;
   }
   .js .project.in .m-07 .lk-haven {
     display: inline;
     offset-path: path('M574 292 C620 292 646 340 690 362');
     offset-rotate: 0deg;
     opacity: 0;
-    animation: lk-haven 7.2s ease-in-out 37.2s 1 forwards, lk-haven-breathe 12s ease-in-out 45s infinite;
+    animation: lk-haven 2s ease-in-out 8s 1 forwards, lk-haven-breathe 12s ease-in-out 10s infinite;
   }
 }
 @keyframes lk-tcs-warn {
