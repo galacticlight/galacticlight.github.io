@@ -8,7 +8,7 @@ export interface Project {
   note?: string;
   links: { href: string; text: string }[];
   image?: string;
-  svg?: 'joinery' | 'ledgerlight' | 'drone' | 'homelab';
+  svg?: 'joinery' | 'ledgerlight' | 'drone' | 'homelab' | 'lunarkit';
   alt: string;
 }
 
@@ -90,5 +90,19 @@ export const projects: Project[] = [
     links: [],
     svg: 'homelab',
     alt: 'Line drawing of a Debian server connected by lines to three small nodes.',
+  },
+  {
+    n: '07',
+    title: 'Lunar Emergency Kit',
+    label: 'In Progress',
+    pitch:
+      'A software-defined lunar emergency kit. An onboard digital twin tracks habitat modules, consumables, and cached kits, models how air, oxygen, water, and thermal failures can cascade, and drafts crew procedures when the link to Earth is delayed or gone.',
+    proves:
+      'Earth-independent response under communications blackout and power loss, motivated by NASA OIG’s March 2026 finding that NASA cannot currently rescue a stranded crew from the lunar surface.',
+    tech: ['Python', 'FastAPI', 'TypeScript', 'Three.js', 'OpenAPI'],
+    note: 'Version 1 runs locally.',
+    links: [{ href: 'https://github.com/galacticlight/lunar-emergency-kit', text: 'Source on GitHub' }],
+    svg: 'lunarkit',
+    alt: 'Line drawing of a lunar habitat, four life-support racks, a sealed hatch, a refuge node with a suitport, QR floor plates, and a parked rover, with a gold path from the suitport into the rover.',
   },
 ];

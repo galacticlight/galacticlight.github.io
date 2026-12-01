@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 /// <reference types="astro/client" />
 import { projects } from '../data/projects';
+import LunarKitArt from '../components/LunarKitArt.astro';
 import joinery from '../assets/svg/joinery.svg?raw';
 import ledgerlight from '../assets/svg/ledgerlight.svg?raw';
 import drone from '../assets/svg/drone.svg?raw';
@@ -35,7 +36,12 @@ const inline = (key: keyof typeof svgs, alt: string) =>
             {p.image && (
               <img class="float" src={p.image} alt={p.alt} width="1200" height="750" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
             )}
-            {p.svg && <div class="art" set:html={inline(p.svg, p.alt)} />}
+            {p.svg === 'lunarkit' && (
+              <div class="art">
+                <LunarKitArt alt={p.alt} />
+              </div>
+            )}
+            {p.svg && p.svg !== 'lunarkit' && <div class="art" set:html={inline(p.svg, p.alt)} />}
           </figure>
           <div class="body">
             <hr class="rule" />

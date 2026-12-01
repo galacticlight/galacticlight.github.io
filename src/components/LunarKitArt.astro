@@ -1,0 +1,72 @@
+---
+interface Props { alt: string }
+const { alt } = Astro.props;
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" stroke="#9a9286" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={alt} focusable="false" class="lk">
+  <!-- Scale rule, same quiet mark as the other line drawings. -->
+  <path class="lk-draw" pathLength="1" style="--d:0s;--dur:2.4s" d="M56 442 H744" opacity=".35"/>
+  <path class="lk-draw" pathLength="1" style="--d:0.8s;--dur:2s" d="M80 442 v-8 M160 442 v-8 M240 442 v-8 M320 442 v-8 M400 442 v-8 M480 442 v-8 M560 442 v-8 M640 442 v-8 M720 442 v-8" opacity=".4"/>
+
+  <!-- Habitat A vault. -->
+  <g class="lk-hab">
+    <path class="lk-draw" pathLength="1" style="--d:1.4s;--dur:2.6s" d="M86 378 H400" stroke="#ece6da"/>
+    <path class="lk-draw" pathLength="1" style="--d:2.6s;--dur:2.2s" d="M86 378 V168" stroke="#ece6da"/>
+    <path class="lk-draw" pathLength="1" style="--d:3.6s;--dur:3s" d="M86 168 C86 108 168 78 243 78 C318 78 400 108 400 168" stroke="#ece6da"/>
+    <path class="lk-draw" pathLength="1" style="--d:6s;--dur:2s" d="M400 168 V378" stroke="#ece6da"/>
+
+    <!-- Four life-support racks: ARS, OGS, WRS, TCS. -->
+    <g class="lk-rack" data-s="ars">
+      <rect class="lk-draw" pathLength="1" style="--d:7.2s;--dur:1.8s" x="116" y="248" width="52" height="68" rx="2" stroke="#ece6da"/>
+      <path class="lk-draw" pathLength="1" style="--d:8.2s;--dur:1.3s" d="M126 266 h32 M126 280 h24 M126 294 h28" opacity=".55"/>
+    </g>
+    <g class="lk-rack" data-s="ogs">
+      <rect class="lk-draw" pathLength="1" style="--d:8.2s;--dur:1.8s" x="186" y="248" width="52" height="68" rx="2" stroke="#ece6da"/>
+      <path class="lk-draw" pathLength="1" style="--d:9.2s;--dur:1.3s" d="M196 266 h32 M196 280 h24 M196 294 h28" opacity=".55"/>
+    </g>
+    <g class="lk-rack" data-s="wrs">
+      <rect class="lk-draw" pathLength="1" style="--d:9.2s;--dur:1.8s" x="256" y="248" width="52" height="68" rx="2" stroke="#ece6da"/>
+      <path class="lk-draw" pathLength="1" style="--d:10.2s;--dur:1.3s" d="M266 266 h32 M266 280 h24 M266 294 h28" opacity=".55"/>
+    </g>
+    <g class="lk-rack lk-tcs" data-s="tcs">
+      <rect class="lk-draw" pathLength="1" style="--d:10.2s;--dur:1.8s" x="326" y="248" width="52" height="68" rx="2" stroke="#ece6da"/>
+      <path class="lk-draw" pathLength="1" style="--d:11.2s;--dur:1.3s" d="M336 266 h32 M336 280 h24 M336 294 h28" opacity=".55"/>
+    </g>
+    <path class="lk-draw lk-couple" pathLength="1" style="--d:12s;--dur:1.8s" d="M142 332 H352" opacity=".7"/>
+  </g>
+
+  <!-- Hatch A–B. Muted first; gold seal later. -->
+  <path class="lk-draw" pathLength="1" style="--d:6.6s;--dur:1.6s" d="M400 178 V368" opacity=".5"/>
+  <path class="lk-seal" pathLength="1" d="M400 168 V378" stroke="#b8975a"/>
+  <path class="lk-draw lk-latch" pathLength="1" style="--d:33s;--dur:1s" d="M392 268 H408" stroke="#b8975a"/>
+
+  <!-- Node 1 refuge and suitport. -->
+  <path class="lk-draw" pathLength="1" style="--d:13s;--dur:2s" d="M400 378 H574" stroke="#ece6da"/>
+  <path class="lk-draw" pathLength="1" style="--d:14s;--dur:2s" d="M574 378 V188 H400" stroke="#ece6da"/>
+  <circle class="lk-fade" style="--d:15.6s" cx="574" cy="284" r="8" opacity=".75"/>
+
+  <!-- Parked rover, not a second module. Wheels rest on the rule. -->
+  <g class="lk-rover">
+    <path class="lk-draw" pathLength="1" style="--d:16.2s;--dur:2.2s" d="M636 332 H762 V418 H636 Z" stroke="#ece6da"/>
+    <path class="lk-draw" pathLength="1" style="--d:17.6s;--dur:1.3s" d="M656 332 V316 H722 V332" opacity=".7"/>
+    <circle class="lk-draw" pathLength="1" style="--d:18.4s;--dur:1.3s" cx="662" cy="426" r="16"/>
+    <circle class="lk-draw" pathLength="1" style="--d:18.9s;--dur:1.3s" cx="736" cy="426" r="16"/>
+  </g>
+
+  <!-- QR floor plates, with the architecture, not after the story. -->
+  <g class="lk-qr" opacity=".45" stroke="#ece6da" stroke-width="1.2">
+    <rect class="lk-fade" style="--d:17.2s" x="124" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:17.6s" x="168" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:18s" x="212" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:18.4s" x="256" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:18.8s" x="300" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:19.2s" x="344" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:19.6s" x="444" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:20s" x="488" y="364" width="10" height="10"/>
+    <rect class="lk-fade" style="--d:20.4s" x="532" y="364" width="10" height="10"/>
+  </g>
+
+  <circle class="lk-cascade" r="3.5" fill="#b8975a" stroke="none"/>
+  <path class="lk-draw lk-egress" pathLength="1" style="--d:37.2s;--dur:3.2s" d="M574 292 C620 292 646 340 690 362" stroke="#b8975a" opacity=".9"/>
+  <circle class="lk-haven" r="3.5" fill="#b8975a" stroke="none"/>
+  <circle class="lk-haven-end" cx="690" cy="362" r="3.5" fill="#b8975a" stroke="none"/>
+</svg>
