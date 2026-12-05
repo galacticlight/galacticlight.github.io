@@ -10,5 +10,4 @@
 <path class="draw" pathLength="1" style="--d:2s" d="M400 170 V235 M185 235 H615 M185 235 V300 M400 235 V300 M615 235 V300" opacity=".8"/>
 <path class="draw" pathLength="1" style="--d:2.4s" d="M110 430 H690" opacity=".35"/>
 <circle class="fadein" style="--d:2.6s" cx="400" cy="235" r="3" stroke="#ece6da"/>
-<circle class="dot" cx="0" cy="0" r="3.5" fill="#b8975a" stroke="none"/>
 </svg>

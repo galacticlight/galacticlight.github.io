@@ -1,15 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 /// <reference types="astro/client" />
-import { projects } from '../data/projects';
+import { features, local, also, lunar } from '../data/projects';
 import LunarKitArt from '../components/LunarKitArt.astro';
 import joinery from '../assets/svg/joinery.svg?raw';
-import ledgerlight from '../assets/svg/ledgerlight.svg?raw';
-import drone from '../assets/svg/drone.svg?raw';
 import homelab from '../assets/svg/homelab.svg?raw';
-const svgs = { joinery, ledgerlight, drone, homelab };
+import intel from '../assets/svg/intel.svg?raw';
+import qms from '../assets/svg/qms.svg?raw';
+const svgs = { joinery, homelab, intel, qms };
 const inline = (key: keyof typeof svgs, alt: string) =>
   svgs[key].replace('<svg ', `<svg role="img" aria-label="${alt.replace(/"/g, '&quot;')}" focusable="false" `);
+const PI = 'https://galacticlight.github.io/project-dashboard/';
+// 07 is rendered with its original template and index so its markup is unchanged.
+const p = lunar;
+const i = 6;
 ---
 <Base
   title="Galacticlight"
@@ -22,13 +26,74 @@ const inline = (key: keyof typeof svgs, alt: string) =>
       <p class="lede">Engineer building local-first tools, AI companions, and things made by hand.</p>
       <nav aria-label="Primary">
         <a href="#work">Work</a>
+        <a href={PI}>Project Intelligence</a>
         <a href="https://github.com/galacticlight">GitHub</a>
       </nav>
     </div>
   </header>
 
   <main id="work">
-    {projects.map((p, i) => (
+    {features.map((f, idx) => (
+      <section class="project feature" id={`p${f.n}`} aria-labelledby={`t${f.n}`}>
+        <span class={`marker${idx === 0 ? ' active' : ''}`} data-marker aria-hidden="true">{f.n}</span>
+        <div class="wrap">
+          <figure class={`frame reveal m-${f.n}`}>
+            {f.image && (
+              <img src={f.image} alt={f.alt} width="1200" height="750" loading={idx === 0 ? 'eager' : 'lazy'} decoding="async" />
+            )}
+            {f.svg && <div class="art" set:html={inline(f.svg, f.alt)} />}
+          </figure>
+          <div class="body reveal">
+            <hr class="rule" />
+            <h2 id={`t${f.n}`}>
+              <span class="visually-hidden">{f.n}. </span>{f.title}
+            </h2>
+            {f.label && <p class="label">{f.label}</p>}
+            <dl class="parts">
+              <dt>Problem</dt>
+              <dd>{f.problem}</dd>
+              <dt>{f.builtLabel ?? 'What I built'}</dt>
+              <dd>{f.built}</dd>
+              {f.latest && <dt>Latest on main</dt>}
+              {f.latest && (
+                <dd class="latest">{f.latest.text} <a href={f.latest.href} class="ref">{f.latest.ref}</a></dd>
+              )}
+              <dt>What it proves</dt>
+              <dd class="proves">{f.proves}</dd>
+            </dl>
+            <ul class="tech" aria-label="Technologies">
+              {f.tech.map((t) => <li>{t}</li>)}
+            </ul>
+            {f.note && <p class="note"><em>{f.note}</em></p>}
+            {f.links.length > 0 && (
+              <p class="links">
+                {f.links.map((l) => <a href={l.href}>{l.text}</a>)}
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="local" id="local" aria-labelledby="t-local">
+      <div class="wrap">
+        <div class="reveal">
+          <hr class="rule" />
+          <h2 id="t-local">Local by design</h2>
+          <p class="local-lede">Two tools that never leave the machine. No repos, no demos and no real data here, only what they do and why they stay local.</p>
+        </div>
+        <div class="local-grid">
+          {local.map((l, k) => (
+            <article class="reveal" style={`--rd:${0.2 + k * 0.2}s`}>
+              <h3>{l.title}</h3>
+              <p>{l.what}</p>
+              <p class="why">{l.why}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
       <section class="project fade" id={`p${p.n}`} aria-labelledby={`t${p.n}`}>
         <span class={`marker${i === 0 ? ' active' : ''}`} data-marker aria-hidden="true">{p.n}</span>
         <div class="wrap">
@@ -41,7 +106,6 @@ const inline = (key: keyof typeof svgs, alt: string) =>
                 <LunarKitArt alt={p.alt} />
               </div>
             )}
-            {p.svg && p.svg !== 'lunarkit' && <div class="art" set:html={inline(p.svg, p.alt)} />}
           </figure>
           <div class="body">
             <hr class="rule" />
@@ -63,19 +127,31 @@ const inline = (key: keyof typeof svgs, alt: string) =>
           </div>
         </div>
       </section>
-    ))}
+
+    <aside class="also" aria-label="Also">
+      <div class="wrap">
+        <p>
+          <span>Also</span>
+          {also.map((a) => (
+            <>
+              <strong>{a.title}</strong>, {a.text} <a href={a.href}>{a.link}</a>
+            </>
+          ))}
+        </p>
+      </div>
+    </aside>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>© 2026 Galacticlight · <a href="https://github.com/galacticlight">GitHub</a></p>
+      <p>© 2026 Galacticlight · <a href="https://github.com/galacticlight">GitHub</a> · <a href={PI}>Project Intelligence</a></p>
     </div>
   </footer>
 
   <script is:inline>
     (function () {
-      var els = document.querySelectorAll('.fade');
       var markers = document.querySelectorAll('.marker');
+      var sections = document.querySelectorAll('.project, .local');
       if ('IntersectionObserver' in window) {
         var act = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
@@ -89,15 +165,19 @@ const inline = (key: keyof typeof svgs, alt: string) =>
       }
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce || !('IntersectionObserver' in window)) {
-        els.forEach(function (e) { e.classList.add('in'); });
+        sections.forEach(function (e) { e.classList.add('in'); });
         return;
       }
+      // One motion language: each section's ink reveal runs once, when it enters view.
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
         });
       }, { threshold: 0.15 });
-      els.forEach(function (e) { io.observe(e); });
+      sections.forEach(function (e) { io.observe(e); });
+      document.addEventListener('transitionend', function (e) {
+        if (e.propertyName === 'opacity' && e.target.classList && e.target.classList.contains('reveal')) e.target.classList.add('done');
+      });
     })();
   </script>
 </Base>
