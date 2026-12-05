@@ -1,10 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none" stroke="#ece6da" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
 <defs>
-<radialGradient id="ordis-core-g" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#ece6da"/><stop offset="0.6" stop-color="#9a9286"/><stop offset="1" stop-color="#3a3632"/></radialGradient>
+<radialGradient id="ordis-core-g" cx="0.36" cy="0.32" r="0.85" fx="0.3" fy="0.26"><stop offset="0" stop-color="#ece6da" stop-opacity=".9"/><stop offset="0.38" stop-color="#c4bdb1" stop-opacity=".82"/><stop offset="0.78" stop-color="#8a8378" stop-opacity=".78"/><stop offset="1" stop-color="#5e5952" stop-opacity=".75"/></radialGradient>
+<linearGradient id="ordis-core-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#b8975a" stop-opacity="0"/><stop offset="1" stop-color="#b8975a" stop-opacity=".22"/></linearGradient>
+<radialGradient id="ordis-core-halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0.82" stop-color="#ece6da" stop-opacity=".06"/><stop offset="1" stop-color="#ece6da" stop-opacity="0"/></radialGradient>
 </defs>
 <path class="od" pathLength="1" style="--d:0s;--dur:1.6s" d="M400 137 L494 191 L494 299 L400 353 L306 299 L306 191 Z" opacity=".55" vector-effect="non-scaling-stroke"/>
 <path class="od" pathLength="1" style="--d:.45s;--dur:1.1s" d="M306 191 L400 245 L494 191 M400 245 V353" opacity=".3" vector-effect="non-scaling-stroke"/>
-<ellipse class="od" pathLength="1" style="--d:.6s;--dur:1.4s" cx="400" cy="245" rx="168" ry="40" transform="rotate(-14 400 245)" stroke="#b8975a" opacity=".75" vector-effect="non-scaling-stroke"/>
-<circle class="oc" cx="400" cy="245" r="27" fill="url(#ordis-core-g)" stroke="none"/>
+<g class="oc" stroke="none">
+<circle cx="400" cy="245" r="74" fill="url(#ordis-core-halo)"/>
+<circle cx="400" cy="245" r="63" fill="url(#ordis-core-g)"/>
+<circle cx="400" cy="245" r="63" fill="url(#ordis-core-warm)"/>
+</g>
+<ellipse class="od" pathLength="1" style="--d:.6s;--dur:1.4s" cx="400" cy="245" rx="196" ry="50" transform="rotate(-14 400 245)" stroke="#b8975a" opacity=".75" vector-effect="non-scaling-stroke"/>
 <path class="od" pathLength="1" style="--d:.2s;--dur:1.2s" d="M180 442 H620" stroke="#9a9286" opacity=".3" vector-effect="non-scaling-stroke"/>
 </svg>
