@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 /// <reference types="astro/client" />
 import { features, local, also, lunar } from '../data/projects';
 import LunarKitArt from '../components/LunarKitArt.astro';
+import ordis from '../assets/svg/ordis.svg?raw';
 import joinery from '../assets/svg/joinery.svg?raw';
 import homelab from '../assets/svg/homelab.svg?raw';
 import intel from '../assets/svg/intel.svg?raw';
 import qms from '../assets/svg/qms.svg?raw';
-const svgs = { joinery, homelab, intel, qms };
+const svgs = { ordis, joinery, homelab, intel, qms };
 const inline = (key: keyof typeof svgs, alt: string) =>
   svgs[key].replace('<svg ', `<svg role="img" aria-label="${alt.replace(/"/g, '&quot;')}" focusable="false" `);
 const PI = 'https://galacticlight.github.io/project-dashboard/';

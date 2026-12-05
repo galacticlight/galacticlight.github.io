@@ -124,6 +124,17 @@ footer p { margin: 0; }
   .js .fade { opacity: 1; transition: none; }
 }
 
+/* 01 Ordis art: one ink line-draw (about 2s, once) as the section reveals, then still.
+   The only continuing motion is the core's barely perceptible 24s breath, after the draw.
+   Fully static under prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .m-01 .od { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .js .in .m-01 .od { animation: draw var(--dur, 1.6s) cubic-bezier(0.45, 0, 0.25, 1) var(--d, 0s) forwards; }
+  .js .m-01 .oc { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .js .in .m-01 .oc { animation: appear 1.2s ease 1.3s forwards, ordis-breathe 24s ease-in-out 2.5s infinite alternate; }
+  @keyframes ordis-breathe { from { transform: scale(1); } to { transform: scale(1.025); } }
+}
+
 /* Shared keyframes used by 07. */
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes appear { to { opacity: 1; } }

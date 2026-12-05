@@ -43,7 +43,7 @@ export interface Feature {
   note?: string;
   links: { href: string; text: string }[];
   image?: string;
-  svg?: 'joinery' | 'homelab' | 'intel' | 'qms';
+  svg?: 'ordis' | 'joinery' | 'homelab' | 'intel' | 'qms';
   alt: string;
 }
 
@@ -64,8 +64,8 @@ export const features: Feature[] = [
       'Building a desktop AI product, not a chat wrapper: a sandboxed renderer, offline fallbacks, and lint, type checks and tests in CI on every push to main.',
     tech: ['TypeScript', 'Electron', 'Vite', 'Three.js', 'Vitest', 'ONNX TTS'],
     links: [{ href: 'https://github.com/galacticlight/ordis', text: 'Source on GitHub' }],
-    image: '/img/ordis.webp',
-    alt: 'The Ordis companion on a dark background: a translucent gold-framed cube holding two glass-like spheres inside orbiting gold rings.',
+    svg: 'ordis',
+    alt: 'Illustration of the Ordis companion: a core inside a cube seal, circled by a single ring.',
   },
   {
     n: '02',
