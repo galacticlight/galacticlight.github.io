@@ -93,6 +93,7 @@ export const features: Feature[] = [
     tech: ['Astro', 'GitHub API', 'GitHub Pages'],
     links: [
       { href: 'https://galacticlight.github.io/project-dashboard/', text: 'Open the dashboard' },
+      { href: 'https://galacticlight.github.io/project-dashboard/systems/', text: 'Systems map' },
       { href: 'https://github.com/galacticlight/project-dashboard', text: 'Source on GitHub' },
     ],
     svg: 'intel',
